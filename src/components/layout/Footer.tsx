@@ -113,9 +113,8 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p>
-            © {new Date().getFullYear()} SkillRise. All rights reserved.
-          </p>
-
+         © 2026 SkillRise. All rights reserved.
+         </p>
          <div className="footer-socials">
   <Link href="#" aria-label="Instagram" className="footer-social-link">
     <span className="footer-social-text">ig</span>
