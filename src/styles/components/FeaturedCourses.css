@@ -1,0 +1,258 @@
+
+.featured-section {
+  padding: 100px 24px;
+  background: #f5f9ff;
+}
+
+.featured-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.featured-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 45px;
+}
+
+.featured-label {
+  color: #13a994;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.featured-heading h2 {
+  margin: 15px 0;
+  color: #12213a;
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  font-weight: 800;
+}
+
+.featured-heading h2 span {
+  color: #1769e0;
+}
+
+.featured-heading p {
+  max-width: 550px;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.featured-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #1769e0;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 7px;
+}
+
+.featured-view-all:hover {
+  gap: 14px;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.course-card {
+  background: #ffffff;
+  border: 1px solid #e6edf5;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 40px #1769e014;
+}
+
+.course-thumbnail {
+  height: 190px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.course-thumbnail::before,
+.course-thumbnail::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid #ffffff40;
+}
+
+.course-thumbnail::before {
+  width: 180px;
+  height: 180px;
+  right: -55px;
+  top: -65px;
+}
+
+.course-thumbnail::after {
+  width: 120px;
+  height: 120px;
+  left: -35px;
+  bottom: -55px;
+}
+
+.course-blue {
+  background: linear-gradient(135deg, #1769e0, #72a9ff);
+}
+
+.course-teal {
+  background: linear-gradient(135deg, #079b91, #65ddc5);
+}
+
+.course-purple {
+  background: linear-gradient(135deg, #6845cf, #b29aff);
+}
+
+.course-orange {
+  background: linear-gradient(135deg, #e77d32, #ffc078);
+}
+
+.course-category {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  padding: 7px 10px;
+  background: #ffffff25;
+  color: #ffffff;
+  border: 1px solid #ffffff35;
+  border-radius: 6px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.course-symbol {
+  color: #ffffff;
+  font-size: 65px;
+  font-weight: 800;
+  z-index: 1;
+  text-shadow: 0 5px 20px #00000020;
+}
+
+.course-level {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  padding: 6px 10px;
+  background: #ffffff;
+  color: #1769e0;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.course-content {
+  padding: 21px;
+}
+
+.course-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #e9a52b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.rating-text {
+  color: #94a3b8;
+  font-weight: 500;
+  margin-left: 3px;
+}
+
+.course-content h3 {
+  color: #12213a;
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 15px 0 9px;
+  font-weight: 750;
+}
+
+.course-description {
+  color: #7b8799;
+  font-size: 12px;
+  line-height: 1.7;
+  min-height: 60px;
+}
+
+.course-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 17px 0;
+  margin-top: 12px;
+  border-top: 1px solid #edf1f6;
+}
+
+.course-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.course-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid #dce9fb;
+  border-radius: 8px;
+  color: #1769e0;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.course-button:hover {
+  background: #1769e0;
+  color: #ffffff;
+}
+
+@media (max-width: 1050px) {
+  .featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .featured-section {
+    padding: 70px 18px;
+  }
+
+  .featured-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-thumbnail {
+    height: 210px;
+  }
+}

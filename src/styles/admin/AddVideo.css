@@ -1,0 +1,273 @@
+
+.add-video-page {
+  background: #f6f8fc;
+  min-height: calc(100vh - 90px);
+  padding: 32px;
+}
+
+.add-video-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.add-video-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #71819a;
+  text-decoration: none;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.add-video-back:hover {
+  color: #1769e0;
+}
+
+.add-video-heading h1 {
+  color: #14213d;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 0 0 7px;
+}
+
+.add-video-heading p {
+  color: #8491a7;
+  font-size: 13px;
+  margin: 0;
+}
+
+.add-video-heading-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 15px;
+  background: #eaf2ff;
+  color: #1769e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-video-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 22px;
+}
+
+.add-video-form-main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.add-video-card {
+  background: #ffffff;
+  border: 1px solid #edf0f6;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.add-video-card-heading {
+  margin-bottom: 23px;
+}
+
+.add-video-card-heading h2,
+.add-video-sidebar h3 {
+  color: #14213d;
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 7px;
+}
+
+.add-video-card-heading p {
+  color: #9aa6b8;
+  font-size: 12px;
+  margin: 0;
+}
+
+.add-video-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 21px;
+}
+
+.add-video-field:last-child {
+  margin-bottom: 0;
+}
+
+.add-video-field label {
+  color: #263650;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.add-video-field input,
+.add-video-field textarea,
+.add-video-field select {
+  width: 100%;
+  border: 1px solid #e5eaf2;
+  border-radius: 9px;
+  padding: 13px 14px;
+  outline: none;
+  background: #fbfcfe;
+  color: #263650;
+  font-family: inherit;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.add-video-field input:focus,
+.add-video-field textarea:focus,
+.add-video-field select:focus {
+  border-color: #1769e0;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.08);
+}
+
+.add-video-field textarea {
+  resize: vertical;
+}
+
+.add-video-field small {
+  color: #9aa6b8;
+  font-size: 11px;
+}
+
+.add-video-two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.add-video-preview {
+  min-height: 180px;
+  border: 2px dashed #dce5f2;
+  border-radius: 12px;
+  background: #f9fbff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #1769e0;
+  text-align: center;
+  padding: 20px;
+}
+
+.add-video-preview h3 {
+  color: #263650;
+  font-size: 14px;
+  margin: 12px 0 5px;
+}
+
+.add-video-preview p {
+  color: #9aa6b8;
+  font-size: 11px;
+  margin: 0;
+}
+
+.add-video-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.add-video-sidebar .add-video-card {
+  height: fit-content;
+}
+
+.add-video-sidebar ul {
+  padding-left: 18px;
+  margin: 17px 0 0;
+  color: #71819a;
+  font-size: 12px;
+  line-height: 2.5;
+}
+
+.add-video-tip {
+  background: #edf5ff;
+  border-color: #dceaff;
+}
+
+.add-video-tip p {
+  color: #60738e;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 12px 0 0;
+}
+
+.add-video-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #edf0f6;
+  border-radius: 14px;
+}
+
+.add-video-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 19px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-video-cancel {
+  background: #ffffff;
+  color: #71819a;
+  border: 1px solid #e5eaf2;
+}
+
+.add-video-submit {
+  background: #1769e0;
+  color: #ffffff;
+  border: 1px solid #1769e0;
+}
+
+.add-video-submit:hover {
+  background: #1054b8;
+}
+
+@media (max-width: 900px) {
+  .add-video-form {
+    grid-template-columns: 1fr;
+  }
+
+  .add-video-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .add-video-page {
+    padding: 20px 14px;
+  }
+
+  .add-video-two-columns,
+  .add-video-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .add-video-heading h1 {
+    font-size: 23px;
+  }
+
+  .add-video-card {
+    padding: 19px;
+  }
+
+  .add-video-actions {
+    flex-wrap: wrap;
+  }
+}

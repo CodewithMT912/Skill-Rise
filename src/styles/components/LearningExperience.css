@@ -1,0 +1,244 @@
+
+.experience-section {
+  padding: 100px 6%;
+  background: #f5f9ff;
+}
+
+.experience-container {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.experience-heading {
+  max-width: 680px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.experience-label {
+  display: inline-block;
+  padding: 8px 16px;
+  color: #1769e0;
+  background: #e5efff;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.experience-heading h2 {
+  margin: 18px 0 14px;
+  color: #12213a;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+}
+
+.experience-heading h2 span {
+  color: #1769e0;
+}
+
+.experience-heading p {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.experience-card {
+  position: relative;
+  padding: 28px 24px;
+  background: #ffffff;
+  border: 1px solid #e5edf8;
+  border-radius: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(18, 33, 58, 0.09);
+}
+
+.experience-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 27px;
+}
+
+.experience-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 17px;
+}
+
+.experience-number {
+  color: #dce6f3;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.experience-blue .experience-icon {
+  color: #1769e0;
+  background: #eaf2ff;
+}
+
+.experience-teal .experience-icon {
+  color: #0c9e8d;
+  background: #e3f8f4;
+}
+
+.experience-purple .experience-icon {
+  color: #8055d6;
+  background: #f0eaff;
+}
+
+.experience-orange .experience-icon {
+  color: #e58a2c;
+  background: #fff2e2;
+}
+
+.experience-card h3 {
+  min-height: 48px;
+  margin-bottom: 12px;
+  color: #12213a;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.experience-card p {
+  min-height: 105px;
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.experience-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #edf1f7;
+  color: #1769e0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.experience-teal .experience-detail {
+  color: #0c9e8d;
+}
+
+.experience-purple .experience-detail {
+  color: #8055d6;
+}
+
+.experience-orange .experience-detail {
+  color: #e58a2c;
+}
+
+.experience-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 55px;
+  padding: 35px 40px;
+  background: #12213a;
+  border-radius: 20px;
+}
+
+.experience-bottom-label {
+  color: #5dcfbd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.experience-bottom h3 {
+  margin: 8px 0;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 750;
+}
+
+.experience-bottom p {
+  margin: 0;
+  color: #b6c5d9;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.experience-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 14px 22px;
+  color: #ffffff;
+  background: #1769e0;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.experience-button:hover {
+  color: #ffffff;
+  background: #0c9e8d;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 1050px) {
+  .experience-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .experience-card h3,
+  .experience-card p {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .experience-section {
+    padding: 70px 5%;
+  }
+
+  .experience-heading {
+    margin-bottom: 40px;
+  }
+
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-card {
+    padding: 25px;
+  }
+
+  .experience-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 24px;
+  }
+
+  .experience-bottom h3 {
+    font-size: 21px;
+  }
+
+  .experience-button {
+    width: 100%;
+  }
+}
