@@ -1,13 +1,12 @@
 
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Search,
   Clock3,
   BookOpen,
-  Star,
   ArrowRight,
   Code2,
   Palette,
@@ -17,101 +16,19 @@ import {
   Megaphone,
 } from "lucide-react";
 
+import { createClient } from "@/lib/supabase";
 import "../../styles/components/CoursesPage.css";
 
-const courses = [
-  {
-    id: "web-development",
-    title: "Complete Web Development",
-    description: "Learn HTML, CSS, JavaScript and modern web development from scratch.",
-    category: "Web Development",
-    level: "Beginner",
-    duration: "12 Hours",
-    lessons: 36,
-    rating: "4.9",
-    icon: Code2,
-    color: "blue",
-    tag: "Popular",
-  },
-  {
-    id: "python-programming",
-    title: "Python Programming Masterclass",
-    description: "Build a strong programming foundation with Python and practical projects.",
-    category: "Programming",
-    level: "Beginner",
-    duration: "10 Hours",
-    lessons: 30,
-    rating: "4.8",
-    icon: Code2,
-    color: "teal",
-    tag: "Beginner Friendly",
-  },
-  {
-    id: "ui-ux-design",
-    title: "UI/UX Design Fundamentals",
-    description: "Understand user experience, layouts, wireframes and modern interface design.",
-    category: "UI/UX & Design",
-    level: "Intermediate",
-    duration: "8 Hours",
-    lessons: 24,
-    rating: "4.9",
-    icon: Palette,
-    color: "purple",
-    tag: "Creative",
-  },
-  {
-    id: "artificial-intelligence",
-    title: "Artificial Intelligence Basics",
-    description: "Explore AI concepts, intelligent systems and practical applications.",
-    category: "Artificial Intelligence",
-    level: "Beginner",
-    duration: "9 Hours",
-    lessons: 28,
-    rating: "4.9",
-    icon: BrainCircuit,
-    color: "orange",
-    tag: "Trending",
-  },
-  {
-    id: "mobile-development",
-    title: "Mobile App Development",
-    description: "Discover the foundations of building modern mobile applications.",
-    category: "Mobile Development",
-    level: "Beginner",
-    duration: "11 Hours",
-    lessons: 32,
-    rating: "4.8",
-    icon: Smartphone,
-    color: "pink",
-    tag: "New",
-  },
-  {
-    id: "freelancing",
-    title: "Freelancing & Online Business",
-    description: "Learn how to present your skills, find clients and manage projects.",
-    category: "Business & Freelancing",
-    level: "Beginner",
-    duration: "7 Hours",
-    lessons: 20,
-    rating: "4.8",
-    icon: BriefcaseBusiness,
-    color: "green",
-    tag: "Practical",
-  },
-  {
-    id: "digital-marketing",
-    title: "Digital Marketing Essentials",
-    description: "Explore social media marketing, content strategy and online growth.",
-    category: "Digital Marketing",
-    level: "Beginner",
-    duration: "8 Hours",
-    lessons: 25,
-    rating: "4.9",
-    icon: Megaphone,
-    color: "blue",
-    tag: "Popular",
-  },
-];
+type Course = {
+  id: string;
+  title: string;
+  slug: string;
+  description: string;
+  category: string;
+  level: string;
+  instructor: string;
+  thumbnail_url: string | null;
+};
 
 const categories = [
   "All Courses",
@@ -124,26 +41,73 @@ const categories = [
   "Digital Marketing",
 ];
 
+const categoryIcons: Record<string, typeof Code2> = {
+  "Web Development": Code2,
+  Programming: Code2,
+  "UI/UX & Design": Palette,
+  "Artificial Intelligence": BrainCircuit,
+  "Mobile Development": Smartphone,
+  "Business & Freelancing": BriefcaseBusiness,
+  "Digital Marketing": Megaphone,
+};
+
 export default function CoursesPage() {
+  const [courses, setCourses] = useState<Course[]>([]);
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("All Courses");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        const supabase = createClient();
+
+        const { data, error } = await supabase
+          .from("courses")
+          .select(
+            "id, title, slug, description, category, level, instructor, thumbnail_url"
+          )
+          .eq("status", "published")
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        setCourses((data || []) as Course[]);
+      } catch (err) {
+        console.error("Public courses loading error:", err);
+        setError("Unable to load courses. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCourses();
+  }, []);
 
   const filteredCourses = useMemo(() => {
     return courses.filter((course) => {
+      const categoryName = course.category
+        .replaceAll("-", " ")
+        .toLowerCase();
+
+      const selectedCategory = activeCategory.toLowerCase();
+
       const matchesCategory =
         activeCategory === "All Courses" ||
-        course.category === activeCategory;
+        categoryName === selectedCategory;
 
       const searchText = search.toLowerCase();
 
       const matchesSearch =
         course.title.toLowerCase().includes(searchText) ||
         course.description.toLowerCase().includes(searchText) ||
-        course.category.toLowerCase().includes(searchText);
+        categoryName.includes(searchText) ||
+        course.instructor.toLowerCase().includes(searchText);
 
       return matchesCategory && matchesSearch;
     });
-  }, [search, activeCategory]);
+  }, [courses, search, activeCategory]);
 
   return (
     <main className="courses-page">
@@ -215,9 +179,7 @@ export default function CoursesPage() {
             <button
               key={category}
               type="button"
-              className={
-                activeCategory === category ? "active" : ""
-              }
+              className={activeCategory === category ? "active" : ""}
               onClick={() => setActiveCategory(category)}
             >
               {category}
@@ -225,16 +187,42 @@ export default function CoursesPage() {
           ))}
         </div>
 
-        {filteredCourses.length > 0 ? (
+        {loading ? (
+          <div className="courses-empty">
+            <BookOpen size={35} />
+            <h3>Loading courses...</h3>
+            <p>Please wait while we load our courses.</p>
+          </div>
+        ) : error ? (
+          <div className="courses-empty">
+            <BookOpen size={35} />
+            <h3>Something went wrong</h3>
+            <p>{error}</p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+            >
+              Try Again
+            </button>
+          </div>
+        ) : filteredCourses.length > 0 ? (
           <div className="courses-grid">
             {filteredCourses.map((course) => {
-              const Icon = course.icon;
+              const Icon =
+                categoryIcons[course.category.replaceAll("-", " ")] || Code2;
 
               return (
                 <article className="course-card" key={course.id}>
-                  <div className={`course-thumbnail ${course.color}`}>
-                    <span className="course-tag">{course.tag}</span>
-                    <Icon size={65} strokeWidth={1.5} />
+                  <div className="course-thumbnail">
+                    {course.thumbnail_url ? (
+                      <img
+                        src={course.thumbnail_url}
+                        alt={course.title}
+                      />
+                    ) : (
+                      <Icon size={65} strokeWidth={1.5} />
+                    )}
+
                     <span className="course-thumbnail-name">
                       SKILLRISE
                     </span>
@@ -242,31 +230,30 @@ export default function CoursesPage() {
 
                   <div className="course-card-content">
                     <span className="course-category">
-                      {course.category}
+                      {course.category.replaceAll("-", " ")}
                     </span>
 
                     <h3>{course.title}</h3>
                     <p>{course.description}</p>
 
                     <div className="course-rating">
-                      <Star size={15} fill="currentColor" />
-                      <strong>{course.rating}</strong>
+                      <strong>{course.instructor}</strong>
                       <span>• {course.level}</span>
                     </div>
 
                     <div className="course-card-meta">
                       <span>
                         <Clock3 size={15} />
-                        {course.duration}
+                        Self-paced
                       </span>
                       <span>
                         <BookOpen size={15} />
-                        {course.lessons} Lessons
+                        Course
                       </span>
                     </div>
 
                     <Link
-                      href={`/courses/${course.id}`}
+                      href={`/courses/${course.slug}`}
                       className="course-view-link"
                     >
                       Explore Course
@@ -281,7 +268,11 @@ export default function CoursesPage() {
           <div className="courses-empty">
             <Search size={35} />
             <h3>No courses found</h3>
-            <p>Try another search or select a different category.</p>
+            <p>
+              {courses.length === 0
+                ? "New courses will appear here when they are published."
+                : "Try another search or select a different category."}
+            </p>
             <button
               type="button"
               onClick={() => {
